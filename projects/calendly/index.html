@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Calendly — Spend less time scheduling meetings</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#FCFBF8;--lb:#C3DFFE;--mb:#467DCA;--b:#3766AE;--bd:#274E8C;--ink:#14263F;--mu:#566982;--ln:#E4E8EE;--wh:#fff;--d:'Manrope',sans-serif;--s:'Inter',system-ui,sans-serif}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.7 var(--s);color:var(--ink);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}:focus-visible{outline:3px solid var(--mb);outline-offset:3px;border-radius:8px}
+.w{max-width:1160px;margin:0 auto;padding:0 28px}
+h1,h2,h3,.lg{font-family:var(--d);letter-spacing:-.03em;line-height:1.08}
+h2{font-size:clamp(32px,4.4vw,54px);font-weight:800;margin-bottom:22px}
+.ey{font:600 12px var(--s);letter-spacing:.14em;color:var(--b);margin-bottom:20px;display:block}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 16px var(--s);background:var(--b);color:#fff;border:0;border-radius:12px;padding:15px 26px;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;transition:background .2s,transform .25s,box-shadow .25s}
+.btn:hover{background:var(--bd);transform:translateY(-2px);box-shadow:0 12px 24px -10px rgba(39,78,140,.55)}
+.btn::after{content:'';position:absolute;top:0;left:-60%;width:35%;height:100%;background:rgba(255,255,255,.3);transform:skewX(-20deg);transition:left .6s}
+.btn:hover::after{left:130%}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.o:hover{background:var(--ink);color:#fff}
+.btn:disabled{background:var(--ln);color:var(--mu);cursor:not-allowed;transform:none;box-shadow:none}
+.btn.f{width:100%;justify-content:center}
+.r{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.r.v{opacity:1;transform:none}
+.dl1{transition-delay:.1s}.dl2{transition-delay:.2s}
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:60;background:rgba(252,251,248,.88);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.s{border-color:var(--ln)}
+.nv{display:flex;align-items:center;justify-content:space-between;height:70px}
+.lg{font-size:23px;font-weight:800;color:var(--b);text-decoration:none;display:flex;gap:9px;align-items:center}
+.lg i{width:24px;height:24px;border:4.5px solid var(--b);border-right-color:var(--lb);border-radius:50%;animation:sp 9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.lk{display:flex;gap:30px;align-items:center}
+.lk a:not(.btn){text-decoration:none;font-weight:500;font-size:15px;color:var(--mu);position:relative}
+.lk a:not(.btn)::after{content:'';position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--b);transition:width .25s}
+.lk a:not(.btn):hover{color:var(--ink)}.lk a:not(.btn):hover::after{width:100%}
+.lk .btn{padding:11px 20px;font-size:15px}
+.mb{display:none;background:none;border:0;font-size:26px;color:var(--ink);cursor:pointer}
+/* hero */
+.hero{padding:150px 0 100px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;width:760px;height:760px;right:-220px;top:-260px;background:radial-gradient(circle,var(--lb),transparent 68%);opacity:.75;animation:dr 14s ease-in-out infinite alternate}
+@keyframes dr{to{transform:translate(-50px,60px) scale(1.08)}}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;position:relative}
+h1{font-size:clamp(40px,5.6vw,72px);font-weight:800;margin-bottom:26px}
+.lead{font-size:20px;color:var(--mu);max-width:520px;margin-bottom:36px}
+.ac{display:flex;gap:14px;flex-wrap:wrap}
+.in{opacity:0;transform:translateY(24px);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
+.in:nth-child(2){animation-delay:.1s}.in:nth-child(3){animation-delay:.2s}.in:nth-child(4){animation-delay:.3s}.in:nth-child(5){animation-delay:.42s}
+@keyframes up{to{opacity:1;transform:none}}
+.bk{background:#fff;border:1px solid var(--ln);border-radius:20px;padding:24px;box-shadow:0 40px 80px -30px rgba(20,38,63,.28);position:relative;animation:up .9s .3s both,fl 7s 1.2s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-9px)}}
+.lnk{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);border:1px dashed var(--mb);border-radius:12px;padding:10px 12px 10px 16px;font:600 14px var(--s);color:var(--b);margin-bottom:18px}
+.lnk button{font:600 13px var(--s);background:var(--lb);color:var(--bd);border:0;border-radius:8px;padding:7px 12px;cursor:pointer;transition:background .2s}
+.lnk button:hover{background:#a9d0fb}
+.bk label{font:600 12px var(--s);color:var(--mu);display:block;margin-bottom:6px}
+select{width:100%;font:500 15px var(--s);color:var(--ink);padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:#fff;margin-bottom:14px}
+.ds{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}
+.ds button,.sl{font:600 14px var(--s);color:var(--b);background:#fff;border:1px solid var(--ln);border-radius:10px;padding:9px 0;cursor:pointer;line-height:1.3;transition:all .2s}
+.ds small{display:block;font-weight:500;font-size:12px;color:var(--mu)}
+.ds button:hover,.sl:hover{border-color:var(--mb)}
+.on{background:var(--b)!important;color:#fff!important;border-color:var(--b)!important}.on small{color:#d6e6ff!important}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;min-height:98px}
+.sl{padding:12px 0;animation:pp .4s both}
+@keyframes pp{from{opacity:0;transform:scale(.9)}}
+.ok{position:absolute;inset:0;background:#fff;border-radius:20px;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px}
+.ok.show{display:flex}
+.ok svg{width:70px;height:70px;margin-bottom:12px}
+.ok circle{fill:none;stroke:var(--mb);stroke-width:4;stroke-dasharray:190;stroke-dashoffset:190;animation:dw .6s forwards}
+.ok path{fill:none;stroke:var(--mb);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;stroke-dashoffset:50;animation:dw .4s .5s forwards}
+@keyframes dw{to{stroke-dashoffset:0}}
+.ok h3{font-size:22px;margin-bottom:6px}.ok p{color:var(--mu);font-size:15px;margin-bottom:14px}
+.ok button{background:none;border:0;color:var(--b);font:600 15px var(--s);cursor:pointer}
+/* sections */
+section{padding:112px 0}
+.pb{background:var(--ink);color:#fff;overflow:hidden}
+.pb h2{max-width:760px}
+.pb p{font-size:20px;color:#B8C6DA;max-width:560px}
+.pb p+p{margin-top:18px;color:#fff;font-weight:500}
+.cl{position:relative;height:300px;margin-top:56px}
+.ch{position:absolute;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:40px;padding:11px 20px;font:500 15px var(--s);color:#D9E5F5;animation:dv 7s ease-in-out infinite alternate;white-space:nowrap}
+@keyframes dv{to{transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+.sol{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.sol p{color:var(--mu);font-size:19px;margin-bottom:18px;max-width:480px}
+.sol .lg2{font:800 24px var(--d);color:var(--b);letter-spacing:-.02em;margin-top:6px}
+.fl{background:#fff;border:1px solid var(--ln);border-radius:22px;padding:34px;box-shadow:0 30px 60px -34px rgba(20,38,63,.3)}
+.fl .row{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--ln);opacity:.35;transition:opacity .5s}
+.fl .row:last-child{border:0}.fl .row.a{opacity:1}
+.fl .row span{flex:none;width:40px;height:40px;border-radius:50%;background:var(--lb);color:var(--bd);display:grid;place-items:center;font:800 15px var(--d)}
+.fl .row b{font:600 16px var(--s)}
+/* journey */
+.jt{background:#fff;border-block:1px solid var(--ln);padding:84px 0}
+.jh{max-width:640px;margin-bottom:40px}.jh p{color:var(--mu);font-size:19px}
+.jg{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.jl .sp{min-height:0;padding:26px 0 26px 32px;border-left:3px solid var(--ln);position:relative;opacity:.38;transition:opacity .4s,border-color .4s;cursor:pointer}
+.jl .sp.a{opacity:1;border-color:var(--b)}
+.jl small{display:block;font:700 13px var(--s);letter-spacing:.12em;color:var(--b);margin-bottom:12px}
+.jl h3{font-size:clamp(24px,2.8vw,34px);font-weight:800;margin-bottom:14px}
+.jl p{color:var(--mu)}
+.jv{position:sticky;top:120px;background:var(--bg);border:1px solid var(--ln);border-radius:22px;padding:32px;min-height:380px;overflow:hidden}
+.jv .pane{animation:pp .5s both}
+.jv h4{font:700 12px var(--s);letter-spacing:.1em;color:var(--mu);margin-bottom:18px}
+.jv .it{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:13px 16px;margin-bottom:10px;font:500 15px var(--s);display:flex;justify-content:space-between;gap:12px}
+.jv .it em{font-style:normal;color:var(--b);font-weight:600}
+.jv .sk{height:10px;border-radius:6px;background:linear-gradient(90deg,var(--ln),#f3f5f8,var(--ln));background-size:200%;animation:sh 1.6s linear infinite;margin-bottom:10px}
+@keyframes sh{to{background-position:-200%}}
+.jv .ck{display:flex;gap:10px;align-items:center;font:500 15px var(--s);margin-bottom:10px}
+.jv .ck i{width:18px;height:18px;border-radius:5px;background:var(--b);flex:none;position:relative}
+.jv .ck i::after{content:'';position:absolute;left:5px;top:2px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+/* scale */
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.sc p{color:var(--mu);font-size:19px;margin-bottom:18px;max-width:470px}
+.tg{display:inline-flex;background:var(--ln);border-radius:40px;padding:5px;margin-bottom:28px}
+.tg button{font:600 15px var(--s);border:0;background:none;color:var(--mu);padding:10px 24px;border-radius:30px;cursor:pointer;transition:all .3s}
+.tg button.on{background:var(--b)!important;color:#fff!important}
+.gr{display:flex;flex-wrap:wrap;gap:14px;min-height:150px;align-content:center}
+.pe{width:62px;height:62px;border-radius:50%;background:var(--lb);color:var(--bd);display:grid;place-items:center;font:800 16px var(--d);animation:pp .5s both}
+.pe:first-child{background:var(--b);color:#fff}
+.sc .lg2{font:800 24px var(--d);color:var(--b);letter-spacing:-.02em}
+/* start */
+.gs{background:var(--lb)}
+.gs h2{margin-bottom:56px}
+.sg3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+.sg3::before,.sg3 .pf{content:'';position:absolute;top:27px;left:28px;right:calc(33% - 28px);height:3px;background:rgba(20,38,63,.18)}
+.sg3 .pf{background:var(--b);right:auto;width:0;transition:width 1.6s cubic-bezier(.3,.7,.2,1)}
+.sg3.g .pf{width:calc(66% - 28px)}
+.s3 span{width:56px;height:56px;border-radius:50%;background:#fff;color:var(--b);display:grid;place-items:center;font:800 20px var(--d);position:relative;z-index:1;margin-bottom:22px;box-shadow:0 0 0 6px var(--lb)}
+.s3 h3{font-size:22px;font-weight:800;margin-bottom:8px}.s3 p{color:#3b5273;max-width:290px}
+/* proof */
+.pr h2{max-width:700px}.pr>.w>p{color:var(--mu);font-size:19px;max-width:580px;margin-bottom:56px}
+.mq{overflow:hidden;border-block:1px solid var(--ln);padding:26px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mt{display:flex;gap:56px;width:max-content;animation:mq 32s linear infinite}
+.mt span{font:800 clamp(26px,3.4vw,42px) var(--d);letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+.mt span:nth-child(even){color:var(--mb)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* close */
+.cb{background:var(--b);color:#fff;border-radius:30px;text-align:center;padding:96px 28px;position:relative;overflow:hidden;margin-bottom:96px}
+.cb::before,.cb::after{content:'';position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.16);width:460px;height:460px;left:-130px;top:-190px}
+.cb::after{width:320px;height:320px;left:auto;right:-90px;top:auto;bottom:-150px}
+.cb>*{position:relative}.cb h2{margin-bottom:16px}.cb p{font-size:20px;color:#D6E6FF;max-width:540px;margin:0 auto 34px}
+.cb .btn{background:#fff;color:var(--bd)}.cb .btn:hover{background:var(--lb)}
+footer{border-top:1px solid var(--ln);padding:60px 0 36px;font-size:15px}
+.fg{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-bottom:44px}
+.fg b{display:block;font:700 15px var(--d);margin-bottom:12px}
+.fg a{display:block;text-decoration:none;color:var(--mu);margin-bottom:6px;transition:color .2s}.fg a:hover{color:var(--b)}
+.dc{color:var(--mu);font-size:14px;padding-top:24px;border-top:1px solid var(--ln)}
+.ts{position:fixed;bottom:26px;left:50%;transform:translate(-50%,90px);background:var(--ink);color:#fff;font:500 15px var(--s);padding:12px 22px;border-radius:40px;transition:transform .4s;z-index:90}
+.ts.show{transform:translate(-50%,0)}
+@media(max-width:900px){
+.lk{display:none;position:absolute;top:70px;left:0;right:0;background:var(--bg);flex-direction:column;align-items:flex-start;padding:24px 28px;gap:18px;border-bottom:1px solid var(--ln)}
+.lk.open{display:flex}.mb{display:block}
+section{padding:76px 0}.hero{padding:116px 0 64px}
+.hg,.sol,.sc,.jg{grid-template-columns:1fr;gap:40px}
+.jv{display:none}.jl .sp{min-height:auto;opacity:1;padding:24px 0 24px 24px}
+.sg3{grid-template-columns:1fr;gap:32px}.sg3::before,.sg3 .pf{display:none}
+.fg{grid-template-columns:1fr 1fr}.cl{height:360px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.in,.r{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="w nv">
+<a href="#" class="lg"><i></i>Calendly</a>
+<button class="mb" id="mb" aria-label="Menu">&#9776;</button>
+<div class="lk" id="lk"><a href="#journey">Product</a><a href="#scale">Solutions</a><a href="#proof">Resources</a><a href="#start">Pricing</a><a href="#">Log in</a><a class="btn" href="https://calendly.com/signup" target="_blank" rel="noopener">Create your free account</a></div>
+</div></nav>
+
+<header class="hero"><div class="w hg">
+<div>
+<span class="ey in">FOR FREELANCERS, CONSULTANTS AND BUSINESSES</span>
+<h1 class="in">Spend less time scheduling meetings. More time growing your business.</h1>
+<p class="lead in">One intelligent scheduling platform to coordinate meetings, manage your availability and automate scheduling.</p>
+<div class="ac in"><a class="btn" href="https://calendly.com/signup" target="_blank" rel="noopener">Create your free Calendly account</a><a class="btn o" href="#journey">Explore how it works</a></div>
+</div>
+<div class="bk" id="bk">
+<div class="lnk"><span>calendly.com/your-name</span><button id="cp">Copy link</button></div>
+<label for="tz">Time zone</label>
+<select id="tz"><option value="1">Lagos (WAT)</option><option value="0">London (GMT)</option><option value="-5">New York (EST)</option><option value="4">Dubai (GST)</option><option value="9">Tokyo (JST)</option></select>
+<div class="ds" id="ds"></div><div class="sg" id="sg"></div>
+<button class="btn f" id="cf" disabled>Pick a day</button>
+<div class="ok" id="ok"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="30"/><path d="M23 37l9 9 17-19"/></svg><h3>You're booked</h3><p id="okt"></p><button id="rs">Book another time</button></div>
+</div>
+</div></header>
+
+<section class="pb"><div class="w">
+<h2 class="r">You started a business. Not a full-time scheduling job.</h2>
+<p class="r dl1">Between emails, calendar checks, time-zone calculations and reminders, scheduling can take up more of your day than it should.</p>
+<p class="r dl2">Your time is better spent with your clients.</p>
+<div class="cl" aria-hidden="true">
+<span class="ch" style="left:2%;top:10%;--x:40px;--y:24px;--r:-3deg">Emails</span>
+<span class="ch" style="left:30%;top:56%;--x:-30px;--y:-20px;--r:4deg;animation-delay:-2s">Calendar checks</span>
+<span class="ch" style="left:56%;top:8%;--x:34px;--y:30px;--r:3deg;animation-delay:-4s">Time-zone calculations</span>
+<span class="ch" style="left:70%;top:62%;--x:-40px;--y:-16px;--r:-4deg;animation-delay:-1s">Reminders</span>
+</div></div></section>
+
+<section><div class="w sol">
+<div><h2 class="r">Meet your virtual scheduling assistant: Calendly.</h2>
+<p class="r dl1">Share your booking link. Clients choose a time that works for them, and Calendly takes care of the scheduling.</p>
+<p class="lg2 r dl2">Less back-and-forth. More time for your business.</p></div>
+<div class="fl r dl1" id="fl">
+<div class="row"><span>1</span><b>Share your booking link</b></div>
+<div class="row"><span>2</span><b>Clients choose a time that works for them</b></div>
+<div class="row"><span>3</span><b>Calendly takes care of the scheduling</b></div>
+</div></div></section>
+
+<section class="jt" id="journey"><div class="w">
+<div class="jh r"><span class="ey">MORE THAN BOOKING A MEETING</span><h2>From the first meeting to the follow-up.</h2><p>Calendly helps take care of the work around every client conversation.</p></div>
+<div class="jg"><div class="jl" id="jl">
+<div class="sp a" data-i="0"><small>01 — BOOK</small><h3>Make booking the easiest part of doing business.</h3><p>Share one link. Clients see your real availability, choose a time in their own time zone and book without the back-and-forth.</p></div>
+<div class="sp" data-i="1"><small>02 — PREP</small><h3>Show up ready for every conversation.</h3><p>Keep meeting details and client context close, so you can spend less time searching and more time preparing for the work ahead.</p></div>
+<div class="sp" data-i="2"><small>03 — CAPTURE</small><h3>Stay present. Let AI handle the notes.</h3><p>Calendly Notetaker can turn meeting conversations into clear summaries and action items, so important details don't get lost.</p></div>
+<div class="sp" data-i="3"><small>04 — FOLLOW UP</small><h3>Keep the conversation moving.</h3><p>Use meeting recaps, reminders and follow-up workflows to keep clients informed and make the next step easier.</p></div>
+</div><div class="jv" id="jv" aria-hidden="true"></div></div></div></section>
+
+<section id="scale"><div class="w sc">
+<div><span class="ey r">BUILT TO GROW WITH YOU</span><h2 class="r">From solo work to growing teams.</h2>
+<p class="r dl1">Start with the scheduling tools you need today, and add team capabilities as your business grows.</p>
+<p class="lg2 r dl2">One platform. More room to grow.</p></div>
+<div class="r dl1"><div class="tg" role="group"><button class="on" data-n="1">Solo</button><button data-n="6">Growing team</button></div><div class="gr" id="gr"></div></div>
+</div></section>
+
+<section class="gs" id="start"><div class="w">
+<h2 class="r">Get started in three simple steps.</h2>
+<div class="sg3" id="sg3"><div class="pf"></div>
+<div class="s3 r"><span>1</span><h3>Step 1: Create your account</h3><p>Sign up for Calendly and get started.</p></div>
+<div class="s3 r dl1"><span>2</span><h3>Step 2: Connect your calendar</h3><p>Sync your calendar to manage your availability.</p></div>
+<div class="s3 r dl2"><span>3</span><h3>Step 3: Share your booking link</h3><p>Let clients choose a suitable time.</p></div>
+</div></div></section>
+
+<section class="pr" id="proof"><div class="w">
+<h2 class="r">Trusted by professionals around the world.</h2>
+<p class="r dl1">From independent freelancers to global businesses, professionals use Calendly to make scheduling easier.</p></div>
+<div class="mq" aria-hidden="true"><div class="mt"><span>Independent freelancers</span><span>Consultants</span><span>Growing teams</span><span>Global businesses</span><span>Independent freelancers</span><span>Consultants</span><span>Growing teams</span><span>Global businesses</span></div></div></section>
+
+<div class="w"><div class="cb r">
+<h2>Put your schedule on autopilot.</h2>
+<p>Spend less time coordinating appointments and more time building your business.</p>
+<a class="btn" href="https://calendly.com/signup" target="_blank" rel="noopener">Create your free Calendly account</a>
+</div></div>
+
+<footer><div class="w">
+<div class="fg">
+<div><b>Product</b><a href="#">Scheduling</a><a href="#">Integrations</a></div>
+<div><b>Solutions</b><a href="#">Freelancers</a><a href="#">Teams</a></div>
+<div><b>Resources</b><a href="#">Help centre</a><a href="#">Pricing</a></div>
+<div><b>Company</b><a href="#">Contact</a><a href="#">Privacy</a><a href="#">Legal</a></div>
+</div>
+<p class="dc">An independent copywriting and web-design concept. Not an official Calendly website.</p>
+</div></footer>
+<div class="ts" id="ts">Link copied</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('s',scrollY>10));
+$('#mb').onclick=()=>$('#lk').classList.toggle('open');
+$$('.lk a').forEach(a=>a.onclick=()=>$('#lk').classList.remove('open'));
+// reveal
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');rv.unobserve(e.target)}}),{threshold:.15});
+$$('.r').forEach(el=>rv.observe(el));
+// booking
+const base=[9,10.5,13,15.5],dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+let day=null,slot=null,days=[],t=new Date();
+while(days.length<5){t.setDate(t.getDate()+1);if(t.getDay()%6)days.push(new Date(t))}
+const fmt=h=>{h=((h%24)+24)%24;const H=Math.floor(h);return(H%12||12)+':'+(h%1?'30':'00')+(H<12?'am':'pm')};
+function draw(){const off=+$('#tz').value-1;
+$('#ds').innerHTML=days.map((d,i)=>`<button class="${i===day?'on':''}" data-i="${i}">${dn[d.getDay()]}<small>${d.getDate()}</small></button>`).join('');
+$('#sg').innerHTML=day===null?'':base.map((h,i)=>`<button class="sl ${i===slot?'on':''}" data-i="${i}" style="animation-delay:${i*60}ms">${fmt(h+off)}</button>`).join('');
+const c=$('#cf');c.disabled=slot===null;c.textContent=slot===null?(day===null?'Pick a day':'Pick a time'):'Confirm '+fmt(base[slot]+off)}
+$('#ds').onclick=e=>{const b=e.target.closest('button');if(b){day=+b.dataset.i;slot=null;draw()}};
+$('#sg').onclick=e=>{const b=e.target.closest('button');if(b){slot=+b.dataset.i;draw()}};
+$('#tz').onchange=draw;
+$('#cf').onclick=()=>{const off=+$('#tz').value-1,d=days[day];$('#okt').textContent=dn[d.getDay()]+', '+mn[d.getMonth()]+' '+d.getDate()+' at '+fmt(base[slot]+off);const o=$('#ok');o.classList.remove('show');void o.offsetWidth;o.classList.add('show')};
+$('#rs').onclick=()=>{$('#ok').classList.remove('show');day=slot=null;draw()};
+draw();
+function toast(m){const t=$('#ts');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+$('#cp').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText('calendly.com/your-name'):Promise.resolve()).catch(()=>{});toast('Link copied')};
+// solution flow
+const fl=$('#fl'),rows=$$('#fl .row');let k=0;
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();(function n(){rows.forEach((r,i)=>r.classList.toggle('a',i<=k));k=(k+1)%(rows.length+1);if(k===0)rows.forEach(r=>r.classList.remove('a'));setTimeout(n,1300)})()}},{threshold:.4}).observe(fl);
+// journey
+const V=[
+'<h4>BOOKING PAGE</h4><div class="it">Discovery call · 30 min<em>Open</em></div><div class="it">Your time zone<em>Auto</em></div><div class="it">Tue · 10:30am<em>Booked</em></div>',
+'<h4>BEFORE THE MEETING</h4><div class="it">Client<em>Sarah Jenkins</em></div><div class="it">Topic<em>Brand refresh</em></div><div class="it">Last conversation<em>Last week</em></div>',
+'<h4>MEETING SUMMARY</h4><div class="sk" style="width:94%"></div><div class="sk" style="width:80%"></div><div class="sk" style="width:88%;margin-bottom:22px"></div><h4>ACTION ITEMS</h4><div class="ck"><i></i>Send the proposal</div><div class="ck"><i></i>Share the timeline</div>',
+'<h4>FOLLOW-UP</h4><div class="it">Meeting recap sent<em>Done</em></div><div class="it">Reminder · Thursday<em>Scheduled</em></div><div class="it">Next step<em>Book follow-up</em></div>'];
+const sp=$$('#jl .sp');function setJ(i){sp.forEach((s,j)=>s.classList.toggle('a',i===j));const p=document.createElement('div');p.className='pane';p.innerHTML=V[i];$('#jv').replaceChildren(p)}
+setJ(0);
+const jo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setJ(+e.target.dataset.i)}),{rootMargin:'-45% 0px -45% 0px'});
+sp.forEach(s=>{jo.observe(s);s.onclick=()=>setJ(+s.dataset.i)});
+// scale
+function grow(n){$('#gr').innerHTML=Array.from({length:n},(_,i)=>`<div class="pe" style="animation-delay:${i*70}ms">${['You','AB','CD','EF','GH','IJ'][i]}</div>`).join('')}
+grow(1);$$('.tg button').forEach(b=>b.onclick=()=>{$$('.tg button').forEach(x=>x.classList.toggle('on',x===b));grow(+b.dataset.n)});
+// steps
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){$('#sg3').classList.add('g');o.disconnect()}},{threshold:.5}).observe($('#sg3'));
+</script>
+</body>
+</html>

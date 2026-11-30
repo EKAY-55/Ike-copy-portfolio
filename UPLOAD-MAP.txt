@@ -1,0 +1,20 @@
+UPLOAD MAP — upload these paths at the repository root:
+index.html
+README.md
+css/style.css
+js/main.js
+projects/paystack/index.html
+projects/notion/index.html
+projects/zoom/index.html
+projects/hubspot/index.html
+projects/calendly/index.html
+case-studies/paystack.html
+case-studies/notion.html
+case-studies/zoom.html
+case-studies/hubspot.html
+case-studies/calendly.html
+images/README.txt
+documents/case-studies/README.txt
+
+Important: upload the CONTENTS of this package into the root of your existing repository.
+Do not create a second nested ike-copy-portfolio folder inside the GitHub repository.
