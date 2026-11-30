@@ -1,1 +1,1 @@
-Add your chosen professional portrait and any approved portfolio imagery here. No portrait was selected automatically.
+Portfolio image assets. ike-oge-portrait.jpg is the owner portrait used in the homepage hero.
